@@ -1,6 +1,6 @@
 # %% 1
 # import numpy as np
-import cmath
+import numpy as np
 
 C0 = 299_792_458.0  # speed of light [m/s]
 
@@ -83,7 +83,7 @@ def slotline_z0s(W, h, eps_r, f0, check=True):
         return z0s_eq_5_47(W, h, eps_r, f0, check)
 
 # %% 2
-Ws = 8e-4
+Ws = 4e-4
 h = 8e-4
 epsr = 4.4
 f0 = 3.74e9
