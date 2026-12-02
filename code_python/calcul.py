@@ -149,8 +149,8 @@ Zo=50
 
 ###Paramètre à fixer###
 er=4.4 #permittivité du substrat
-h=0.8*pow(10,-3)  #épaisseur du substrat
-Wsl=0.4*pow(10,-3) #largeur initial de la slotline
+h=8e-4  #épaisseur du substrat
+Wsl=4e-4 #largeur initial de la slotline
 Gamma=0.01 #réflexion maximum dans le microstrip
 
 ###paramètre à calculer###
