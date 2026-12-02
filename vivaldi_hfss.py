@@ -20,6 +20,10 @@ port itself disturbs the antenna. Far fields are computed with P1 excited only.
 
 Layout: all dimensions in mm!
 
+Feed sizing: substrate, slot width, cavity (radius lambda_s/4), stepped Chebyshev microstrip transformer
+(50 ohm -> ZT) and radial stub length (lambda_m/4, from the strip/slot crossing) come from code_python/sizing.py:
+change its cell 2 to change them. FEED_OFFSET = None places the strip as close to the cavity as the stub allows.
+
 Flare geometry: y(x) = c1 *exp(R * x) + c2
     c1, c2: fixed by the throat and aperture
     R: opening rate
@@ -34,18 +38,34 @@ Important notes
 # --------------------------------------------------------------------------------------
 
 import argparse
+import contextlib
+import io
 import math
 import os
+import runpy
+
+# --------------------------------------------------------------------------------------
+# Feed sizing from code_python/sizing.py (SI units there, converted to mm here).
+# All its inputs (f0s, f0m, fmin, eps_r, h, Ws, Z0, Gamma_max, ZT) are set in cell 2 of sizing.py.
+# --------------------------------------------------------------------------------------
+def load_sizing():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "code_python", "sizing.py")
+    with contextlib.redirect_stdout(io.StringIO()):                    # sizing.py prints its summary
+        return runpy.run_path(path)
+
+
+SIZING = load_sizing()
+_R = SIZING["res"]
 
 # --------------------------------------------------------------------------------------
 # Design parameters
 # --------------------------------------------------------------------------------------
 F_LO, F_HI = 2.0, 7.0       # Interested in the 2-7 GHz frequency range
 
-# Substrate (FR4)
-EPS_R = 4.4
+# Substrate (FR4), from sizing.py
+EPS_R = _R["eps_r"]
 TAN_D = 0.02                # Unsure about this value
-T_SUB = 0.8                 # Substrate thickness: we can choose either 0.8mm or 1.6mm
+T_SUB = _R["h"] * 1e3       # Substrate thickness: we can choose either 0.8mm or 1.6mm
                             # (Yngvesson, 1989) -> we choose 0.8mm (see notes on Notion)
 """
 The following values have been chosen randomly (!!!), they work for the first iteration of the design. We must evaluate
@@ -56,22 +76,24 @@ L_BOARD = 153.0             # TODO
 W_BOARD = 120.0             # TODO
 
 # Slot side
-D_CAV = 19.0                # circular cavity diameter TODO
+D_CAV = _R["D_cav"] * 1e3   # circular cavity diameter = 2 * lambda_s/4 (sizing.py)
 X_CAV = 10.0                # back edge of board -> back of the cavity TODO
-L_SLOT = 4.0                # uniform slotline length between cavity and flare throat TODO
-W_SLOT = 0.25               # slotline width, needs to be low for impedance purposes TODO
+CROSS_TO_THROAT = 2.0       # strip crossing -> flare throat; L_SLOT = FEED_OFFSET + CROSS_TO_THROAT TODO
+W_SLOT = _R["Ws"] * 1e3     # slotline width (sizing.py)
 W_APERTURE = 80.0           # flare opening at x = L_BOARD (lambda_0/2 at F_LO = 75 mm, plus margin) TODO
 R_TAPER = 0.0481            # opening rate R, 1/mm = ln(W_APERTURE / W_SLOT) / 120 -> exponential opening TODO
+# R_TAPER = 0.015
 N_TAPER = 120               # number of points used to draw each flare edge TODO
 
-# Feed side
-W_MS = 1.53                 # 50-ohm microstrip width on 0.8 mm FR4 TODO
-W_MS_X = 0.35               # ~100-ohm width where the strip crosses the slot -> read slotline paper!!! TODO
-L_MS_TAPER = 25.0           # length of the linear 50 -> 100 ohm width taper TODO
-L_MS_NARROW = 3.0           # narrow (W_MS_X) section before the slot centre, after the taper TODO
-FEED_OFFSET = 2.0           # cavity edge -> microstrip centre line (along the slotline) TODO
+# Feed side: stepped Chebyshev transformer 50 ohm -> ZT from sizing.py
+W_MS = _R["W50"] * 1e3                      # 50-ohm microstrip width (from the port to section 1)
+W_SECT = [w * 1e3 for w in _R["Wn"]]        # section widths W1 (next to 50 ohm) ... Wn (crosses the slot)
+L_SECT = [l * 1e3 for l in _R["Ln"]]        # section lengths (lambda/4 at f0m each)
+W_MS_X = _R["Wm"] * 1e3                     # width where the strip crosses the slot (Wn, or 50 ohm if N = 0)
+FEED_OFFSET = None          # cavity edge -> microstrip centre line (along the slotline). None = smallest value
+                            # that keeps the stub STUB_CLEARANCE away from the cavity (as in feed_compare_hfss.py)
 MS_OVERSHOOT = 1.0          # how far the strip continues past the slot centre before the stub TODO
-R_STUB = 8.5                # radial stub radius (~ quarter guided wavelength near 5 GHz; sets high end) TODO
+STUB_LEN = _R["R_stub"] * 1e3   # radial stub length lambda_m/4 (sizing.py), measured from the strip/slot crossing
 A_STUB = 90.0               # radial stub angle, degrees TODO
 STUB_TILT = 25.0            # stub axis rotated from +y towards +x, degrees (keeps the stub off the cavity) TODO
 STUB_CLEARANCE = 1.0        # minimum allowed gap between the stub and the cavity TODO
@@ -90,18 +112,26 @@ FIELD_STEP = 0.5            # GHz, spacing of the discrete sweep that saves fiel
 PLOT_FREQS = [2.0, 4.5, 7.0]  # GHz, frequencies for patterns and field overlays (they lie on the FIELD_STEP grid!!!)
 FF_STEP = 2                 # degrees, angular step of the far-field spheres, only for nice graphics
 
-# Derived positions
 X_CAV_C = X_CAV + D_CAV / 2.0           # cavity centre
-X_THROAT = X_CAV + D_CAV + L_SLOT       # where the flare starts
-X_FEED = X_CAV + D_CAV + FEED_OFFSET    # microstrip centre line
+# FEED_OFFSET, L_SLOT, X_THROAT, X_FEED and R_STUB are derived after the geometry functions (see below)
 
 
 # --------------------------------------------------------------------------------------
 # Geometry
 # --------------------------------------------------------------------------------------
-def taper_half_width(x):
+def radius_from_crossing(w_strip, length, angle, tilt, y_end=MS_OVERSHOOT):
+    """Arc radius (from the stub apex) that puts the arc point on the stub axis `length` away from the middle of
+    the strip/slot crossing (X_FEED, 0).
+    SIDE NOTE: the stub length lambda_m/4 is measured from the middle of the strip/slot crossing, as in the papers.
+    This is a definition we may have to change later (e.g. from the apex)."""
+    y_a = y_end - (w_strip / 2.0) / math.tan(math.radians(angle / 2.0))    # apex, above the slot centre
+    t = math.radians(tilt)
+    return -y_a * math.cos(t) + math.sqrt(length**2 - (y_a * math.sin(t))**2)
+
+
+def taper_half_width(x, x_throat=None):
     # Half-width of the flare at position x (exponential Vivaldi :)
-    x1, y1 = X_THROAT, W_SLOT / 2.0
+    x1, y1 = X_THROAT if x_throat is None else x_throat, W_SLOT / 2.0
     x2, y2 = L_BOARD, W_APERTURE / 2.0
     e1, e2 = math.exp(R_TAPER * x1), math.exp(R_TAPER * x2)
     c1 = (y2 - y1) / (e2 - e1)
@@ -117,23 +147,34 @@ def flare_outline():
     return upper + lower
 
 
+def feed_sections():
+    # (y_start, y_end, width) of each piece of the microstrip: 50-ohm line from the board edge, Chebyshev sections
+    # 1..n with section n ending at the far slot edge, then width W_MS_X up to MS_OVERSHOOT past the slot centre
+    y = W_SLOT / 2.0 - sum(L_SECT)      # bottom of section 1
+    segs = [(-W_BOARD / 2.0, y, W_MS)]
+    for w, l in zip(W_SECT, L_SECT):
+        segs.append((y, y + l, w))
+        y += l
+    segs.append((y, max(MS_OVERSHOOT, y), W_MS_X))
+    return segs
+
+
 def feed_outline():
-    # "Polygon" of the microstrip: 50-ohm from the board edge, linear taper, narrow across the slot
-    y_edge = -W_BOARD / 2.0
-    y_t1 = -L_MS_NARROW                 # taper ends, narrow section starts
-    y_t0 = y_t1 - L_MS_TAPER            # taper starts
-    a, b = W_MS / 2.0, W_MS_X / 2.0
-    return [[X_FEED - a, y_edge], [X_FEED + a, y_edge], [X_FEED + a, y_t0], [X_FEED + b, y_t1],
-            [X_FEED + b, MS_OVERSHOOT], [X_FEED - b, MS_OVERSHOOT], [X_FEED - b, y_t1], [X_FEED - a, y_t0]]
+    # "Polygon" of the microstrip: staircase of feed_sections(), symmetric about X_FEED
+    right = []
+    for y0, y1, w in feed_sections():
+        right += [[X_FEED + w / 2.0, y0], [X_FEED + w / 2.0, y1]]
+    return right + [[2 * X_FEED - x, y] for x, y in reversed(right)]
 
 
-def stub_outline():
+def stub_outline(x_feed=None):
     # Closed polygon of the radial stub, fanning towards +y and tilted by STUB_TILT towards +x.
     # The apex sits slightly inside the strip end so the stub and the strip overlap over the full
     # strip width (an apex exactly on the strip end would only touch it at a single point).
+    x_feed = X_FEED if x_feed is None else x_feed
     half = math.radians(A_STUB / 2.0)
     tilt = math.radians(STUB_TILT)
-    apex = [X_FEED, MS_OVERSHOOT - (W_MS_X / 2.0) / math.tan(half)]
+    apex = [x_feed, MS_OVERSHOOT - (W_MS_X / 2.0) / math.tan(half)]
     pts = [apex]
     for i in range(N_STUB + 1):
         a = tilt - half + 2.0 * half * i / N_STUB    # angle measured from the +y axis
@@ -141,10 +182,13 @@ def stub_outline():
     return pts
 
 
-def stub_clearance():
+def stub_clearance(x_feed=None):
     # Smallest gaps between the stub (beyond the strip end) and the slot openings.
     # Returns (gap to the cavity, gap to the slotline / flare).
-    apex, arc = stub_outline()[0], stub_outline()[1:]
+    x_feed = X_FEED if x_feed is None else x_feed
+    x_throat = x_feed + CROSS_TO_THROAT
+    stub = stub_outline(x_feed)
+    apex, arc = stub[0], stub[1:]
     gap_cav = gap_slot = float("inf")
     for px, py in arc:
         for k in range(1, 41):
@@ -154,17 +198,33 @@ def stub_clearance():
                 continue                                              # still inside the strip
             gap_cav = min(gap_cav, math.hypot(x - X_CAV_C, y) - D_CAV / 2.0)
             if x >= X_CAV_C:
-                slot_half = taper_half_width(x) if x > X_THROAT else W_SLOT / 2.0
+                slot_half = taper_half_width(x, x_throat) if x > x_throat else W_SLOT / 2.0
                 gap_slot = min(gap_slot, abs(y) - slot_half)
     return gap_cav, gap_slot
 
 
+def min_feed_offset():
+    # Smallest cavity edge -> microstrip distance that keeps the stub STUB_CLEARANCE away from the cavity
+    # (same search as stepped_min_offset() in feed_compare_hfss.py)
+    offset = W_MS_X / 2.0 + 0.5
+    while stub_clearance(X_CAV + D_CAV + offset)[0] < STUB_CLEARANCE:
+        offset = round(offset + 0.1, 3)
+    return offset
+
+
+# Derived values (need the functions above)
+R_STUB = radius_from_crossing(W_MS_X, STUB_LEN, A_STUB, STUB_TILT)    # stub arc radius, from its apex
+FEED_OFFSET = min_feed_offset() if FEED_OFFSET is None else FEED_OFFSET
+L_SLOT = FEED_OFFSET + CROSS_TO_THROAT  # uniform slotline length between cavity and flare throat
+X_THROAT = X_CAV + D_CAV + L_SLOT       # where the flare starts
+X_FEED = X_CAV + D_CAV + FEED_OFFSET    # microstrip centre line
+
+
 def slot_impedance():
-    # Slotline impedance Zos of W_SLOT from code_python/calcul.py (same value as the cut-model slot port)
-    import contextlib, io, runpy
-    with contextlib.redirect_stdout(io.StringIO()):                    # calcul.py prints its table
-        c = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "code_python", "calcul.py"))
-        return round(c["calculZos"](EPS_R, W_SLOT * 1e-3, c["lamda0s"], T_SUB * 1e-3), 2)
+    # Slotline impedance Zos of W_SLOT (slot_line_design.py at f0s of sizing.py, same value as the cut-model port)
+    with contextlib.redirect_stdout(io.StringIO()):
+        z = SIZING["slot_line_design"].slotline_z0s(W_SLOT * 1e-3, T_SUB * 1e-3, EPS_R, SIZING["f0s"])
+    return round(z, 2)
 
 
 def slot_port_sheet():
@@ -182,9 +242,13 @@ def check_parameters():
     assert W_SLOT < D_CAV, "Slotline must be narrower than the cavity."
     assert X_CAV + D_CAV < X_FEED - W_MS_X / 2 and X_FEED + W_MS_X / 2 < X_THROAT, \
         "Microstrip must cross the uniform slotline section (check FEED_OFFSET / L_SLOT)."
-    assert L_MS_NARROW + L_MS_TAPER < W_BOARD / 2, "Microstrip taper does not fit between the edge and the slot."
-    assert math.hypot(X_FEED + W_MS / 2 - X_CAV_C, L_MS_NARROW) > D_CAV / 2 or X_FEED - W_MS / 2 > X_CAV + D_CAV, \
-        "The wide part of the microstrip runs over the cavity."
+    assert sum(L_SECT) < W_BOARD / 2 + W_SLOT / 2, \
+        f"The {len(L_SECT)}-section transformer ({sum(L_SECT):.1f} mm) does not fit between the edge and the slot."
+    for y0, y1, w in feed_sections():
+        # closest point of this piece of strip to the cavity centre
+        dx = max(X_FEED - w / 2 - X_CAV_C, 0.0, X_CAV_C - (X_FEED + w / 2))
+        dy = max(y0, 0.0, -y1)
+        assert math.hypot(dx, dy) > D_CAV / 2, "The microstrip runs over the cavity."
     gap_cav, gap_slot = stub_clearance()
     assert gap_cav >= STUB_CLEARANCE, \
         f"Radial stub is {gap_cav:.2f} mm from the cavity (< {STUB_CLEARANCE} mm): change STUB_TILT / A_STUB / R_STUB."
