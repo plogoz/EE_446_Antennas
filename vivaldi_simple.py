@@ -19,12 +19,13 @@ with contextlib.redirect_stdout(io.StringIO()):     # sizing.py prints its summa
     R = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "code_python", "sizing.py"))["res"]
 
 SOLVE = False               # True: run the analysis after building
-SWEEP = None                # None, "R_taper", "W_aperture", "L_slot" or "all" (one-at-a-time sweeps, needs SOLVE)
+SWEEP = "R_taper"              # None, "R_taper", "W_aperture", "L_slot" or "all" (one-at-a-time sweeps, needs SOLVE)
 
 # ---- design parameters (mm, GHz) ---------------------------------------------------------
-F_LO, F_HI = 2.0, 7.0
+F_LO = 2.0
+F_HI = 7.0
 EPS_R, TAN_D, T_SUB = R["eps_r"], 0.02, R["h"] * 1e3            # FR4 substrate
-L_BOARD, W_BOARD = 200.0, 120.0
+L_BOARD, W_BOARD = 230.0, 150.0
 D_CAV, X_CAV = R["D_cav"] * 1e3, 10.0                         # cavity diameter, board back edge -> cavity
 CROSS_TO_THROAT = 2.0                                          # strip crossing -> flare throat
 W_SLOT, W_APERTURE, R_TAPER = R["Ws"] * 1e3, 80.0, 0.015        # 0.03 de base
