@@ -81,8 +81,8 @@ X_CAV = 10.0                # back edge of board -> back of the cavity TODO
 CROSS_TO_THROAT = 2.0       # strip crossing -> flare throat; L_SLOT = FEED_OFFSET + CROSS_TO_THROAT TODO
 W_SLOT = _R["Ws"] * 1e3     # slotline width (sizing.py)
 W_APERTURE = 80.0           # flare opening at x = L_BOARD (lambda_0/2 at F_LO = 75 mm, plus margin) TODO
-R_TAPER = 0.0481            # opening rate R, 1/mm = ln(W_APERTURE / W_SLOT) / 120 -> exponential opening TODO
-# R_TAPER = 0.015
+# R_TAPER = 0.0481            # opening rate R, 1/mm = ln(W_APERTURE / W_SLOT) / 120 -> exponential opening TODO
+R_TAPER = 0.03
 N_TAPER = 120               # number of points used to draw each flare edge TODO
 
 # Feed side: stepped Chebyshev transformer 50 ohm -> ZT from sizing.py
