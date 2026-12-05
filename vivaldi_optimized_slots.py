@@ -35,6 +35,7 @@ FEED_OFFSET = None          # cavity edge -> strip centre line; None = closest p
 BEND_SECTION = 3            # Chebyshev section (1 = 50-ohm side) whose middle holds the 90-degree mitered bend
 MS_OVERSHOOT = 1.0          # strip end past the slot centre
 STUB_LEN, A_STUB, STUB_TILT, STUB_CLEARANCE, N_STUB = R["R_stub"] * 1e3, 90.0, 25.0, 1.0, 16
+STUB_DX = -0.174            # stub apex shift along x from the strip centre line (aligns a stub edge with the strip end)
 USE_COPPER, MAX_PASSES, MAX_DELTA_S = True, 15, 0.02
 SWEEP_POINTS, FIELD_STEP, FF_STEP = 701, (1.0 if SWEEP else 0.5), 2   # coarser field sweep when sweeping
 
@@ -64,7 +65,8 @@ R_STUB = -Y_APEX * math.cos(TILT) + math.sqrt(STUB_LEN**2 - (Y_APEX * math.sin(T
 
 
 def stub(x):
-    """Radial stub polygon, apex at (x, Y_APEX), fanning towards +y and tilted towards +x."""
+    """Radial stub polygon for a strip centred on x: apex at (x + STUB_DX, Y_APEX), fanning towards +y, tilted towards +x."""
+    x += STUB_DX
     angles = [TILT - HALF + 2 * HALF * i / N_STUB for i in range(N_STUB + 1)]
     return [[x, Y_APEX]] + [[x + R_STUB * math.sin(a), Y_APEX + R_STUB * math.cos(a)] for a in angles]
 
