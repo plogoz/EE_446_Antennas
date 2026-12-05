@@ -511,3 +511,62 @@ The project 'Vivaldi' has been edited and/or solved. Do you want to save the cha
           [info] Normal completion of simulation on server: Local Machine. (03:59:25 PM  Dec 05, 2026)
 -- Message Window --
 Stopping Batch Run: 4:25:58 PM  Dec 05, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 5:32:54 PM  Dec 05, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 54733 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi_microstrip_fed (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (05:33:24 PM  Dec 05, 2026)
+-- Message Window --
+Stopping Batch Run: 5:33:56 PM  Dec 05, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 5:34:27 PM  Dec 05, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 5:36:04 PM  Dec 05, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 51224 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi_microstrip_fed (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (05:36:34 PM  Dec 05, 2026)
+          [info] An interpolating frequency sweep with 5 points has been started using HFSS - Solving Distributed. (05:43:18 PM  Dec 05, 2026)
+          [info] Interpolating frequency sweep complete. Converged. (05:43:18 PM  Dec 05, 2026)
+          [info] Normal completion of simulation on server: Local Machine. (05:43:18 PM  Dec 05, 2026)
+-- Message Window --
+Stopping Batch Run: 5:47:30 PM  Dec 05, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 5:50:39 PM  Dec 05, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 56878 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi_microstrip_fed (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (05:51:07 PM  Dec 05, 2026)
+-- Message Window --
+Stopping Batch Run: 5:51:50 PM  Dec 05, 2026

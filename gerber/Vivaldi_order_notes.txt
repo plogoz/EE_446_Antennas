@@ -1,0 +1,7 @@
+ACI order notes - Vivaldi
+Material: FR4, 2 layers, 0.8 mm, copper 35 um
+Board: 201 x 121 mm (ACI 'Medium' size, 228 x 230 mm max)
+Files: .gtl top, .gbl bottom, .gts/.gbs solder mask (no mask: whole face open, bare copper), .gm1 outline, .drl (no holes), PDF 1:1 of both sides
+Finish: choose in the order form (tin, ENIG, EPIG ...); bare copper tarnishes
+EPFL logo: DO NOT ADD the EPFL logo (no logo on this board, it would disturb the antenna)
+Ask ACI: copper to outline is 0.5 mm (rule 0.3 mm); etch compensation of the 0.4 mm slotline and 0.55 mm strip

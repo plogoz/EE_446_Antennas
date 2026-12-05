@@ -1,0 +1,6 @@
+M48
+; Vivaldi drill file: no holes (the cavity is etched copper, not a drilled hole)
+FMAT,2
+METRIC,TZ
+%
+M30
