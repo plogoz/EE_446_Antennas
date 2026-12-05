@@ -1,0 +1,5 @@
+IsBigEndian false
+$begin 'ManagedFiles'
+	radfld[1: 'RAD372429432179579364910.tmp']
+	svcache[1: 'HDR372429432179579364911.tmp']
+$end 'ManagedFiles'

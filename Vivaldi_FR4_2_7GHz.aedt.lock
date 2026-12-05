@@ -1,0 +1,32 @@
+$begin 'ConnectionParameters'
+	DesktopProcessID=41412
+	DesktopProcessPath='C:\\Program Files\\ANSYS Inc\\v261\\AnsysEM\\ansysedt.exe'
+	LaunchedByWB=false
+	GRPCPort=53962
+	$begin 'DesktopStubBlock'
+		$begin 'CommDetails'
+			TransportType=1
+			IPAddress='128.179.128.162'
+			ListenPort='53965'
+		$end 'CommDetails'
+		$begin 'Marshall'
+			InstanceID=503
+			ProcID=41412
+			InterfaceID=1
+			FactoryIntID='DesktopInterfaceForWBProxyStubFactory'
+		$end 'Marshall'
+	$end 'DesktopStubBlock'
+	$begin 'DesktopBackgroundObjStubBlock'
+		$begin 'CommDetails'
+			TransportType=1
+			IPAddress='128.179.128.162'
+			ListenPort='53965'
+		$end 'CommDetails'
+		$begin 'Marshall'
+			InstanceID=505
+			ProcID=41412
+			InterfaceID=2
+			FactoryIntID='DesktopInterfaceForWBProxyStubFactory'
+		$end 'Marshall'
+	$end 'DesktopBackgroundObjStubBlock'
+$end 'ConnectionParameters'

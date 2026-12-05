@@ -27,7 +27,7 @@ C0 = 299_792_458.0  # speed of light [m/s]
 # ---------- Inputs ----------
 fmin = 2e9                    # lower edge of the band
 fmax = 7e9                    # upper edge of the band
-f0s = np.sqrt(fmin * fmax) - 1.5e9    # slotline design frequency (Z0s, lambda_s, n, cavity)
+f0s = np.sqrt(fmin * fmax) - 5e8    # slotline design frequency (Z0s, lambda_s, n, cavity)
 f0m = (fmin + fmax) / 2      # microstrip design frequency (Chebyshev centre, lambda_m, stub)
 eps_r = 4.4                   # substrate permittivity
 h = 0.8e-3                    # substrate thickness

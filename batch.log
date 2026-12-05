@@ -1,0 +1,513 @@
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 9:48:26 AM  Nov 18, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 55225 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi_microstrip_fed (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (09:48:56 AM  Nov 18, 2026)
+-- Message Window --
+Stopping Batch Run: 9:49:21 AM  Nov 18, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 1:29:23 PM  Nov 18, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 55394 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi_microstrip_fed (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (01:29:46 PM  Nov 18, 2026)
+-- Message Window --
+Stopping Batch Run: 1:30:36 PM  Nov 18, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 5:56:08 PM  Nov 18, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 64909 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (05:56:35 PM  Nov 18, 2026)
+-- Message Window --
+Stopping Batch Run: 5:58:28 PM  Nov 18, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 6:06:12 PM  Nov 18, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+The project 'Vivaldi' has been edited and/or solved. Do you want to save the changes?
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 54821 of local host. Only connections from the local host initiated by the same user are permitted. 
+        [info] The project 'Vivaldi' has been edited and/or solved. Do you want to save the changes?
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (06:07:19 PM  Nov 18, 2026)
+          [info] A discrete frequency sweep with 501 point(s) has been started using HFSS - Solving Distributed. (06:12:02 PM  Nov 18, 2026)
+          [info] Discrete frequency sweep complete. (06:12:02 PM  Nov 18, 2026)
+          [info] Simulation clean stopped by user on server: Local Machine. (06:12:02 PM  Nov 18, 2026)
+-- Message Window --
+Stopping Batch Run: 6:12:22 PM  Nov 18, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 6:07:52 PM  Nov 19, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 49400 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (06:08:32 PM  Nov 19, 2026)
+-- Message Window --
+Stopping Batch Run: 6:18:17 PM  Nov 19, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 12:38:50 PM  Nov 20, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[error] Project "Vivaldi" cannot be closed/deleted because it is in use by another application.
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 1:54:56 PM  Nov 20, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 53053 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi_FR4_2_7GHz (C:/Users/stavs/Documents/PythonProjects/EE_446_Antennas/)
+        Vivaldi_2_7GHz (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (01:56:32 PM  Nov 20, 2026)
+          [info] An interpolating frequency sweep with 601 points has been started using HFSS - Solving Distributed. (02:05:17 PM  Nov 20, 2026)
+          [info] Interpolating frequency sweep complete. Converged. (02:05:17 PM  Nov 20, 2026)
+          [info] Normal completion of simulation on server: Local Machine. (02:05:17 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:05:22 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:05:35 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:05:39 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:05:42 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:05:43 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:05:44 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:05:45 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:05:46 PM  Nov 20, 2026)
+-- Message Window --
+Stopping Batch Run: 2:15:04 PM  Nov 20, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 2:16:42 PM  Nov 20, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+The project 'Vivaldi_FR4_2_7GHz' has been edited and/or solved. Do you want to save the changes?
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 62722 of local host. Only connections from the local host initiated by the same user are permitted. 
+        [info] The project 'Vivaldi_FR4_2_7GHz' has been edited and/or solved. Do you want to save the changes?
+      Vivaldi_FR4_2_7GHz (C:/Users/stavs/Documents/PythonProjects/EE_446_Antennas/)
+        Vivaldi_2_7GHz (Modal Network)
+          [warning] Part Attributes: Name FR4 is already used, use name FR4_1. (02:17:49 PM  Nov 20, 2026)
+          [warning] Vivaldi_2_7GHz: Solutions have been invalidated. Undo to recover. (02:17:49 PM  Nov 20, 2026)
+          [warning] Part Attributes: Name Ground is already used, use name Ground_1. (02:17:49 PM  Nov 20, 2026)
+          [warning] Part Attributes: Name FlareCut is already used, use name FlareCut_1. (02:17:49 PM  Nov 20, 2026)
+          [warning] Part Attributes: Name SlotCut is already used, use name SlotCut_1. (02:17:49 PM  Nov 20, 2026)
+          [warning] Part Attributes: Name CavityCut is already used, use name CavityCut_1. (02:17:49 PM  Nov 20, 2026)
+          [error] Script macro error: Duplicate boundary name: 'PEC_Ground' (02:17:50 PM  Nov 20, 2026)
+-- Message Window --
+Stopping Batch Run: 2:20:00 PM  Nov 20, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 2:20:14 PM  Nov 20, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 52824 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi_FR4_2_7GHz (C:/Users/stavs/Documents/PythonProjects/EE_446_Antennas/)
+        Vivaldi_2_7GHz (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (02:21:05 PM  Nov 20, 2026)
+          [info] An interpolating frequency sweep with 601 points has been started using HFSS - Solving Distributed. (02:31:05 PM  Nov 20, 2026)
+          [info] Interpolating frequency sweep complete. Converged. (02:31:05 PM  Nov 20, 2026)
+          [info] Normal completion of simulation on server: Local Machine. (02:31:05 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:31:17 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:31:22 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:31:24 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:31:26 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:31:26 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:31:27 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:31:28 PM  Nov 20, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:31:29 PM  Nov 20, 2026)
+-- Message Window --
+Stopping Batch Run: 2:58:37 PM  Nov 20, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 4:15:10 PM  Nov 27, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+[warning] The project cannot be saved, renamed or deleted while simulations are running or waiting in the queue.
+If you continue, all running and waiting simulations will be aborted.
+Do you want to continue?
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[error] Project "Vivaldi_Feed_Comparison" cannot be closed/deleted because it is in use by another application.
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 4:22:48 PM  Nov 27, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 4:33:20 PM  Nov 27, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+[warning] If you continue, all running simulations and those waiting in the queue will be aborted.
+Do you want to continue?
+[warning] If you continue, all running simulations and those waiting in the queue will be aborted.
+Do you want to continue?
+[warning] If you continue, all running simulations and those waiting in the queue will be aborted.
+Do you want to continue?
+[warning] If you continue, all running simulations and those waiting in the queue will be aborted.
+Do you want to continue?
+[warning] If you continue, all running simulations and those waiting in the queue will be aborted.
+Do you want to continue?
+[warning] If you continue, all running simulations and those waiting in the queue will be aborted.
+Do you want to continue?
+[warning] If you continue, all running simulations and those waiting in the queue will be aborted.
+Do you want to continue?
+The project 'Vivaldi_Feed_Comparison' has been edited and/or solved. Do you want to save the changes?
+[warning] The project cannot be saved, renamed or deleted while simulations are running or waiting in the queue.
+If you continue, all running and waiting simulations will be aborted.
+Do you want to continue?
+[warning] If you continue, all running simulations and those waiting in the queue will be aborted.
+Do you want to continue?
+[warning] If you continue, all running simulations and those waiting in the queue will be aborted.
+Do you want to continue?
+[warning] If you continue, all running simulations and those waiting in the queue will be aborted.
+Do you want to continue?
+[warning] If you continue, all running simulations and those waiting in the queue will be aborted.
+Do you want to continue?
+[warning] If you continue, all running simulations and those waiting in the queue will be aborted.
+Do you want to continue?
+The project 'Vivaldi_Feed_Comparison' has been edited and/or solved. Do you want to save the changes?
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 56763 of local host. Only connections from the local host initiated by the same user are permitted. 
+        [warning] If you continue, all running simulations and those waiting in the queue will be aborted. Do you want to continue?
+        [warning] If you continue, all running simulations and those waiting in the queue will be aborted. Do you want to continue?
+        [warning] If you continue, all running simulations and those waiting in the queue will be aborted. Do you want to continue?
+        [warning] If you continue, all running simulations and those waiting in the queue will be aborted. Do you want to continue?
+        [warning] If you continue, all running simulations and those waiting in the queue will be aborted. Do you want to continue?
+        [warning] If you continue, all running simulations and those waiting in the queue will be aborted. Do you want to continue?
+        [warning] If you continue, all running simulations and those waiting in the queue will be aborted. Do you want to continue?
+        [info] The project 'Vivaldi_Feed_Comparison' has been edited and/or solved. Do you want to save the changes?
+        [warning] The project cannot be saved, renamed or deleted while simulations are running or waiting in the queue. If you continue, all running and waiting simulations will be aborted. Do you want to continue?
+        [warning] If you continue, all running simulations and those waiting in the queue will be aborted. Do you want to continue?
+        [warning] If you continue, all running simulations and those waiting in the queue will be aborted. Do you want to continue?
+        [warning] If you continue, all running simulations and those waiting in the queue will be aborted. Do you want to continue?
+        [warning] If you continue, all running simulations and those waiting in the queue will be aborted. Do you want to continue?
+        [warning] If you continue, all running simulations and those waiting in the queue will be aborted. Do you want to continue?
+        [info] The project 'Vivaldi_Feed_Comparison' has been edited and/or solved. Do you want to save the changes?
+      Vivaldi_Feed_Comparison (C:/Users/stavs/Documents/PythonProjects/EE_446_Antennas/vivaldi_feed_results/)
+        Bend90 (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (04:34:02 PM  Nov 27, 2026)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (04:34:02 PM  Nov 27, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (04:34:06 PM  Nov 27, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (04:34:08 PM  Nov 27, 2026)
+        Straight (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (04:33:55 PM  Nov 27, 2026)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (04:33:55 PM  Nov 27, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (04:33:57 PM  Nov 27, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (04:33:59 PM  Nov 27, 2026)
+          [error] Unable to create child process: hf3d. Please contact Ansys technical support. (04:37:45 PM  Nov 27, 2026)
+          [error] The attempted launch of solvers via MPI failed while connecting to communication pipes.  The probable cause is failure to install the vendor MPI on one or more machines or password authentication failure for MPI during the launch attempt. (04:37:45 PM  Nov 27, 2026)
+          [error] Simulation was aborted by user on server: Local Machine. (05:08:03 PM  Nov 27, 2026)
+-- Message Window --
+Stopping Batch Run: 5:09:34 PM  Nov 27, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 5:10:09 PM  Nov 27, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 3:40:42 PM  Dec 04, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 64278 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi_microstrip_fed (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (03:41:45 PM  Dec 04, 2026)
+-- Message Window --
+Stopping Batch Run: 3:45:07 PM  Dec 04, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 3:47:32 PM  Dec 04, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 4:23:25 PM  Dec 04, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 62010 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi_microstrip_fed (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (04:24:19 PM  Dec 04, 2026)
+-- Message Window --
+Stopping Batch Run: 4:26:45 PM  Dec 04, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 4:26:48 PM  Dec 04, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+Delete all plots in this quantity folder?
+The project 'Vivaldi' has been edited and/or solved. Do you want to save the changes?
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 53015 of local host. Only connections from the local host initiated by the same user are permitted. 
+        [info] Delete all plots in this quantity folder?
+        [info] The project 'Vivaldi' has been edited and/or solved. Do you want to save the changes?
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi_microstrip_fed (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (04:27:14 PM  Dec 04, 2026)
+          [info] A discrete frequency sweep with 11 point(s) has been started using HFSS - Solving Distributed. (04:38:31 PM  Dec 04, 2026)
+          [info] Discrete frequency sweep complete. (04:38:31 PM  Dec 04, 2026)
+          [info] An interpolating frequency sweep with 701 points has been started using HFSS - Solving Distributed. (04:38:31 PM  Dec 04, 2026)
+          [info] Interpolating frequency sweep complete. Converged. (04:38:31 PM  Dec 04, 2026)
+          [info] Normal completion of simulation on server: Local Machine. (04:38:31 PM  Dec 04, 2026)
+-- Message Window --
+Stopping Batch Run: 4:59:31 PM  Dec 04, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 5:00:21 PM  Dec 04, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+The project 'Vivaldi' has been edited and/or solved. Do you want to save the changes?
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 49321 of local host. Only connections from the local host initiated by the same user are permitted. 
+        [info] The project 'Vivaldi' has been edited and/or solved. Do you want to save the changes?
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi_microstrip_fed (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (05:00:50 PM  Dec 04, 2026)
+          [info] A discrete frequency sweep with 11 point(s) has been started using HFSS - Solving Distributed. (05:11:09 PM  Dec 04, 2026)
+          [info] Discrete frequency sweep complete. (05:11:09 PM  Dec 04, 2026)
+          [info] An interpolating frequency sweep with 701 points has been started using HFSS - Solving Distributed. (05:11:09 PM  Dec 04, 2026)
+          [info] Interpolating frequency sweep complete. Converged. (05:11:09 PM  Dec 04, 2026)
+          [info] Normal completion of simulation on server: Local Machine. (05:11:09 PM  Dec 04, 2026)
+-- Message Window --
+Stopping Batch Run: 5:14:55 PM  Dec 04, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 1:14:44 PM  Dec 05, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+The project 'Vivaldi' has been edited and/or solved. Do you want to save the changes?
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 57279 of local host. Only connections from the local host initiated by the same user are permitted. 
+        [info] The project 'Vivaldi' has been edited and/or solved. Do you[warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+
+The project 'Vivaldi_extended' has been edited and/or solved. Do you want to save the changes?
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 57025 of local host. Only connections from the local host initiated by the same user are permitted. 
+        [warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard. 
+        [warning] Electronics Desktop cannot be closed right now because it is being used by another application, script or extension wizard.
+        [info] The project 'Vivaldi_extended' has been edited and/or solved. Do you want to save the changes?
+      Vivaldi_extended (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi_microstrip_fed_ext (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (01:45:36 PM  Dec 05, 2026)
+          [info] Parametric Analysis on Sweep_L_ext has been started. (01:45:41 PM  Dec 05, 2026)
+          [info] A variation (L_ext='10mm') has been requested using the following mThe project 'Vivaldi_extended' has been edited and/or solved. Do you want to save the changes?
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 53416 of local host. Only connections from the local host initiated by the same user are permitted. 
+        [info] The project 'Vivaldi_extended' has been edited and/or solved. Do you want to save the changes?
+      Vivaldi_extended (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi_microstrip_fed_ext (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (01:56:27 PM  Dec 05, 2026)
+          [info] Parametric Analysis on Sweep_dir_len has been started. (01:56:32 PM  Dec 05, 2026)
+          [info] A variation (dir_len='45mm') has been requested using the following machines: Local Machine. (01:56:33 PM  Dec 05, 2026)
+          [info] A discrete frequency sweep with 11 point(s) has been started using HFSS. (02:30:59 PM  Dec 05, 2026)
+          [info] Discrete frequency sweep complete. (02:30:59 PM  Dec 05, 2026)
+          [info] An interpolating frequency sweep with 701 points has been started using HFSS. (02:30:59 PM  Dec 05, 2026)
+          [info] Interpolating frequency sweep complete. Converged. (02:30:59 PM  Dec 05, 2026)
+          [error] Parametric Analysis failed - User clean stopped. (02:30:59 PM  Dec 05, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:31:11 PM  Dec 05, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:31:15 PM  Dec 05, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:31:19 PM  Dec 05, 2026)
+          [warning] The variable  'Phase' doesn't have an associated sweep and is excluded from the definition of trace. (02:31:25 PM  Dec 05, 2026)
+-- Message Window --
+Stopping Batch Run: 2:52:44 PM  Dec 05, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 2:54:29 PM  Dec 05, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+The project 'Vivaldi_extended' has been edited and/or solved. Do you want to save the changes?
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 56303 of local host. Only connecRunning as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+The project 'Vivaldi' has been edited and/or solved. Do you want to save the changes?
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 53474 of local host. Only connections from the local host initiated by the same user are permitted. 
+        [info] The project 'Vivaldi' has been edited and/or solved. Do you want to save the changes?
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi_microstrip_fed (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (03:31:28 PM  Dec 05, 2026)
+          [info] A discrete frequency sweep with 11 point(s) has been started using HFSS - Solving Distributed. (03:39:35 PM  Dec 05, 2026)
+          [info] Discrete frequency sweep complete. (03:39:35 PM  Dec 05, 2026)
+          [info] An interpolating frequency sweep with 501 points has been started using HFSS - Solving Distributed. (03:39:35 PM  Dec 05, 2026)
+          [info] Interpolating frequency sweep complete. Converged. (03:39:35 PM  Dec 05, 2026)
+          [info] Normal completion of simulation on server: Local Machine. (03:39:35 PM  Dec 05, 2026)
+-- Message Window --
+Stopping Batch Run: 3:50:31 PM  Dec 05, 2026
+uency sweep with 701 points has been started using HFSS - Solving Distributed. (03:27:50 PM  Dec 05, 2026)
+          [warning] Interpolating frequency sweep did NOT converge. (03:27:50 PM  Dec 05, 2026)
+          [info] Simulation clean stopped by user on server: Local Machine. (03:27:50 PM  Dec 05, 2026)
+          [info] A discrete frequency sweep with 11 point(s) has been started using HFSS - Solving Distributed. (03:28:10 PM  Dec 05, 2026)
+          [info] Discrete frequency sweep complete. (03:28:10 PM  Dec 05, 2026)
+          [info] Normal completion of simulation on server: Local Machine. (03:28:10 PM  Dec 05, 2026)
+-- Message Window --
+Stopping Batch Run: 3:31:13 PM  Dec 05, 2026
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 3:51:51 PM  Dec 05, 2026
+Running as user : ST_E14\stavs
+Temp directory: C:\Users\stavs\AppData\Local\Temp
+Project directory: C:\Users\stavs\Documents\Ansoft
+The project 'Vivaldi' has been edited and/or solved. Do you want to save the changes?
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 51943 of local host. Only connections from the local host initiated by the same user are permitted. 
+        [info] The project 'Vivaldi' has been edited and/or solved. Do you want to save the changes?
+      Vivaldi (C:/Users/stavs/Documents/Ansoft/)
+        Vivaldi_microstrip_fed (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (03:52:23 PM  Dec 05, 2026)
+          [info] A discrete frequency sweep with 11 point(s) has been started using HFSS - Solving Distributed. (03:59:25 PM  Dec 05, 2026)
+          [info] Discrete frequency sweep complete. (03:59:25 PM  Dec 05, 2026)
+          [info] An interpolating frequency sweep with 701 points has been started using HFSS - Solving Distributed. (03:59:25 PM  Dec 05, 2026)
+          [info] Interpolating frequency sweep complete. Converged. (03:59:25 PM  Dec 05, 2026)
+          [info] Normal completion of simulation on server: Local Machine. (03:59:25 PM  Dec 05, 2026)
+-- Message Window --
+Stopping Batch Run: 4:25:58 PM  Dec 05, 2026
