@@ -288,7 +288,6 @@ def preview(path="vivaldi_preview.png", slot_port=False):
     fig.savefig(path, dpi=130, bbox_inches="tight")
     print(f"Preview written to {path}")
 
-
 # --------------------------------------------------------------------------------------
 # HFSS model
 # --------------------------------------------------------------------------------------
