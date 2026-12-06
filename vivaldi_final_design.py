@@ -33,7 +33,8 @@ BEND_SECTION = 3            # Chebyshev section (1 = 50-ohm side) whose middle h
 MS_OVERSHOOT = 1.0          # strip end past the slot centre
 STUB_LEN, A_STUB, STUB_TILT, STUB_CLEARANCE, N_STUB = 9.456311003834356, 90.0, 25.0, 1.0, 16
 STUB_DX = -0.174            # stub apex shift along x from the strip centre line (aligns a stub edge with the strip end)
-USE_COPPER = True           # True: copper finite-conductivity sheets, False: perfect-E sheets
+USE_COPPER = True           # True: solid copper layers T_CU thick, False: zero-thickness perfect-E sheets
+T_CU = 0.035                # copper thickness (fab process): metal is a solid copper layer outside the substrate
 
 # ---- edge slots (after Liu, Zhu, Zhou, "Improved design of Vivaldi antenna with loading resistance") -----------
 # Three rectangular slots cut in from the outer edge of each fin, mirrored top/bottom, to raise low-frequency gain.
@@ -174,8 +175,10 @@ if USE_SLOTS:       # rectangular slots cut in from the outer edge (0.5 mm overs
 strip = sheet([[x, y, 0] for x, y in FEED], "Feed")
 m.unite([strip, sheet([[x, y, 0] for x, y in stub(X_FEED)], "Stub")])
 ground.color, strip.color = (200, 160, 60), (30, 110, 180)
-if USE_COPPER:
-    hfss.assign_finite_conductivity([ground.name, strip.name], material="copper", name="Metal")
+if USE_COPPER:     # extrude the sheets away from the substrate: ground up from z = T_SUB, strip down from z = 0
+    m.sweep_along_vector(ground, [0, 0, T_CU])
+    m.sweep_along_vector(strip, [0, 0, -T_CU])
+    ground.material_name = strip.material_name = "copper"
 else:
     hfss.assign_perfecte_to_sheets([ground.name, strip.name], name="Metal")
 
