@@ -1,0 +1,50 @@
+ 
+Ansys Electronics Desktop Version 2026.1.0, Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 11:40:11 AM  Dec 14, 2026
+Running as user : P14S-DE-FLIP\phili
+Temp directory: C:\Users\phili\AppData\Local\Temp
+Project directory: C:\Users\phili\Documents\Ansoft
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 61147 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi_feed_compare (C:/Users/phili/Documents/Ansoft/)
+        Feed_bent_cut (Modal Network)
+          [warning] Renormalizing the port impedance will not impa-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 61178 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi_final_design (C:/Users/phili/Documents/Ansoft/)
+        final_design (Modal Network)
+          [warning] 'Solve inside' for object 'Ground' is unset, due to material assignment change. (11:41:47 AM  Dec 14, 2026)
+          [warning] 'Solve inside' for object 'Feed' is unset, due to material assignment change. (11:41:47 AM  Dec 14, 2026)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (11:41:47 AM  Dec 14, 2026)
+-- Message Window --
+Stopping Batch Run: 11:45:42 AM  Dec 14, 2026
+zing the port impedance will not impact the field results if Stopping Batch Run: 11:45:39 AM  Dec 14, 2026
+isabled in Edit Sources. (11:40:39 AM  Dec 14, 2026)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (11:40:40 AM  Dec 14, 2026)
+-- Message Window --
+Stopping Batch Run: 11:45:41 AM  Dec 14, 2026
+g Batch Run: 11:45:36 AM  Dec 14, 2026
+. 
+      Vivaldi_TSA_optimetrics (C:/Users/phili/Documents/Ansoft/)
+        TSA_sweeps (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (11:43:47 AM  Dec 14, 2026)
+-- Message Window --
+Stopping Batch Run: 11:44:14 AM  Dec 14, 2026
+Build: 2026-02-02 02:17:35
+Location: C:\Program Files\ANSYS Inc\v261\AnsysEM\ansysedt.exe
+Non Graphical Mode: No Project??
+Starting Batch Run: 11:44:09 AM  Dec 14, 2026
+Running as user : P14S-DE-FLIP\phili
+Temp directory: C:\Users\phili\AppData\Local\Temp
+Project directory: C:\Users\phili\Documents\Ansoft
+-- Message Window --
+      *Global - Messages
+        [info] gRPC server started on port 60425 of local host. Only connections from the local host initiated by the same user are permitted. 
+      Vivaldi_TSA_optimetrics (C:/Users/phili/Documents/Ansoft/)
+        TSA_sweeps (Modal Network)
+          [warning] Renormalizing the port impedance will not impact the field results if the 'Include Port Post Processing Effects' is disabled in Edit Sources. (11:44:35 AM  Dec 14, 2026)
+-- Message Window --
+Stopping Batch Run: 11:45:34 AM  Dec 14, 2026
