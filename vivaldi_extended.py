@@ -13,6 +13,7 @@ directivity reports + CSV per variation. Baselines: USE_DIR = False (extension o
 each with SWEEP = None.
 Be on EPFL's VPN, and use Python 3.12.
 """
+
 import contextlib
 import io
 import math
