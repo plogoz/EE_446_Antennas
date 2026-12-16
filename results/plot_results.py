@@ -6,6 +6,13 @@ Per design folder (TSA_optimetrics, intial_design, optimized_slots, final_design
   * Radiation pattern polar.png -> one polar plot per frequency (theta = 90 deg cut), shared radial scale
   * Radiation pattern.png       -> the same cuts overlaid in Cartesian coordinates, shared axes
 feed_compare/ (three feed variants, S11 only) -> feed_compare/plots/, same style as plot_feed_compare.py
+TSA_optimetrics/Optimetrics/ (Optimetrics sweep of the aperture width W_aperture) -> Optimetrics/plots/:
+  * S11 TSA optimetrics sweep.png      -> one |S11| curve per aperture, shared axes with the design plots
+  * Max gain TSA optimetrics sweep.png -> one gain curve per aperture, its maximum annotated
+  * Radiation pattern polar.png        -> the apertures overlaid, one polar subplot per frequency
+  * Radiation pattern sweep.png       -> the same cuts in a 2 x 2 Cartesian grid, one panel per frequency
+  HFSS exports the 4.5 GHz points of the sweep in separate files ("* 4_5GHz.csv"): they are merged with the
+  others, so every frequency of the sweep (2, 4.5, 6, 7 GHz) is available for every aperture.
 results/comparison/ -> S11, gain and polar patterns of the four designs overlaid.
 """
 from pathlib import Path
@@ -25,6 +32,13 @@ DESIGNS = {  # folder -> label
 }
 DESIGN_COLORS = {"TSA optimetrics": "#7f7f7f", "initial design": "#1f77b4",
                  "optimized slots": "#ff7f0e", "final design": "#d62728"}
+# legend labels of the design comparison plots: the TSA optimetrics design is the 140 mm aperture of the sweep
+COMPARISON_LABELS = {"TSA optimetrics": r"TSA optimetrics ($W_{ap}$ = 140 mm)"}
+# same, on two lines where the legend sits beside the axes (polar plots) and would overlap the curves
+COMPARISON_LABELS_2L = {"TSA optimetrics": "TSA optimetrics\n($W_{ap}$ = 140 mm)"}
+def clabel(label, two_lines=False):
+    return (COMPARISON_LABELS_2L if two_lines else COMPARISON_LABELS).get(label, label)
+
 FEEDS = {"taper": "#1f77b4", "straight transformer": "#d62728", "bend transformer": "#2ca02c"}
 FREQ_COLORS = {2.0: "#2ca02c", 4.5: "#17becf", 6.0: "#1f77b4", 7.0: "#9467bd"}   # same as the HFSS exports
 
@@ -52,15 +66,56 @@ def load_design(folder):
     }
 
 
-# ---- shared scales (same for every design) ---------------------------------------------------
-data = {label: load_design(RESULTS / folder) for folder, label in DESIGNS.items()}
+def load_optimetrics(folder):
+    """Read the Optimetrics exports of the TSA (sweep of the aperture width W_aperture, one row per
+    (W_aperture, frequency) point). The 4.5 GHz points come in separate files '<name> 4_5GHz.csv' (HFSS exports
+    the Optimetrics solution separately): every such file is merged with its '<name>.csv' twin.
+    Returns a dict aperture width [mm] -> same keys as load_design()."""
+    frames = {}
+    for prefix, keys in (("S11_TSA", ("f", "s")), ("Gain TSA", ("f", "g")),
+                         ("Rad patern TSA", ("f", "phi", "g"))):
+        parts = []
+        for p in sorted(folder.glob(f"{prefix}*.csv")):
+            df = pd.read_csv(p).drop_duplicates()
+            df = df.rename(columns={"Freq [GHz]": "f", "Phi [deg]": "phi", "dB(S(P1,P1)) []": "s",
+                                   "GainTotal []": "g", "dB(GainTotal) []": "g",      # linear or dB export
+                                   "dB10normalize(GainTotal) []": "g"})
+            missing = [k for k in ("f", *keys) if k not in df.columns]
+            assert not missing, f"{p.name}: column(s) {missing} not found, has {list(df.columns)}"
+            parts.append(df[["W_aperture [mm]", "f", *[k for k in keys if k != "f"]]])
+            print(f"  {p.name}: {len(df)} rows")
+        frames[prefix] = pd.concat(parts, ignore_index=True).drop_duplicates()
+    out = {}
+    for w in sorted(frames["S11_TSA"]["W_aperture [mm]"].unique()):
+        sel = lambda df: df[df["W_aperture [mm]"] == w].sort_values("f")   # noqa: E731
+        s, g = sel(frames["S11_TSA"]), sel(frames["Gain TSA"])
+        out[w] = {"s11": (s["f"].to_numpy(float), s["s"].to_numpy(float)),
+                  "gain": (g["f"].to_numpy(float), g["g"].to_numpy(float)),
+                  "pattern": sel(frames["Rad patern TSA"])}
+    assert not frames["S11_TSA"].duplicated(["W_aperture [mm]", "f"]).any(), "duplicate (aperture, frequency) points"
+    assert not frames["Gain TSA"].duplicated(["W_aperture [mm]", "f"]).any(), "duplicate (aperture, frequency) points"
+    return out
 
-S11_YMIN = 5 * np.floor(min(d["s11"][1].min() for d in data.values()) / 5)
+
+# ---- shared scales (same for every design and every aperture) ----------------------------------
+data = {label: load_design(RESULTS / folder) for folder, label in DESIGNS.items()}
+print("TSA_optimetrics/Optimetrics")
+optimetrics = load_optimetrics(RESULTS / "TSA_optimetrics" / "Optimetrics")
+APERTURES = sorted(optimetrics)
+AP_COLORS = {w: plt.cm.plasma(x) for w, x in zip(APERTURES, np.linspace(0.1, 0.85, len(APERTURES)))}
+AP_LABEL = {w: f"$W_{{ap}}$ = {w:g} mm" for w in APERTURES}
+
+S11_YMIN = 5 * np.floor(min([d["s11"][1].min() for d in data.values()]
+                           + [d["s11"][1].min() for d in optimetrics.values()]) / 5)
 S11_XLIM = (1.0, 8.0)
-GAIN_YLIM = (np.floor(min(d["gain"][1].min() for d in data.values())),
-             np.ceil(max(d["gain"][1].max() for d in data.values())))
+GAIN_YLIM = (np.floor(min([d["gain"][1].min() for d in data.values()]
+                        + [d["gain"][1].min() for d in optimetrics.values()])),
+             np.ceil(max([d["gain"][1].max() for d in data.values()]
+                        + [d["gain"][1].max() for d in optimetrics.values()])))
 GAIN_XLIM = (2.0, 7.0)
 FREQS = sorted(data["final design"]["pattern"]["f"].unique())
+for d in optimetrics.values():
+    assert set(d["pattern"]["f"].unique()) <= set(FREQS), "the sweep has frequencies the design plots do not"
 PATTERN_RMAX = -40.0          # dB, outer ring of the polar plots (all designs stay above it)
 PATTERN_YLIM = (PATTERN_RMAX, 0.0)
 
@@ -242,6 +297,54 @@ for label, d in data.items():
     fig.tight_layout()
     save(fig, out / "Radiation pattern.png")
 
+# ---- Optimetrics sweep of the aperture (one curve per W_aperture) --------------------------------
+print("TSA_optimetrics/Optimetrics: plots")
+out = RESULTS / "TSA_optimetrics" / "Optimetrics" / "plots"
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for w in APERTURES:
+    plot_s11(ax, AP_LABEL[w], *optimetrics[w]["s11"], AP_COLORS[w],
+             "S11 — TSA Optimetrics sweep of the aperture width")
+fig.tight_layout()
+save(fig, out / "S11 TSA optimetrics sweep.png")
+
+fig, ax = plt.subplots(figsize=(8, 5))
+for i, w in enumerate(APERTURES):
+    f, g = optimetrics[w]["gain"]
+    plot_gain(ax, AP_LABEL[w], f, g, AP_COLORS[w], "Maximum gain — TSA Optimetrics sweep of the aperture width",
+              annotate=False)
+    k = np.argmax(g)
+    ax.plot(f[k], g[k], "o", color=AP_COLORS[w], ms=7, mfc="none", mew=1.5)
+    ax.annotate(f"{g[k]:.2f} dBi @ {f[k]:g} GHz", xy=(f[k], g[k]), xytext=(0, 10 if i % 2 == 0 else -16),
+                textcoords="offset points", ha="center", fontsize=9,
+                arrowprops=dict(arrowstyle="-", color=AP_COLORS[w]))
+    print(f"  {AP_LABEL[w]}: max gain {g[k]:.2f} dBi @ {f[k]:g} GHz ({w / 150:.2f} lambda_0 at 2 GHz)")
+fig.tight_layout()
+save(fig, out / "Max gain TSA optimetrics sweep.png")
+
+fig = plt.figure(figsize=(12, 6.5))
+plot_pattern_polar(fig, [(optimetrics[w]["pattern"], AP_COLORS[w], AP_LABEL[w]) for w in APERTURES], FREQS)
+fig.subplots_adjust(left=0.05, right=0.88, top=0.9, bottom=0.05, wspace=0.35, hspace=0.45)
+save(fig, out / "Radiation pattern polar.png")
+
+fig, axs = plt.subplots(2, 2, figsize=(12, 8), sharey=True)
+for ax, f in zip(axs.flat, FREQS):
+    for w in APERTURES:
+        phi, g = cut(optimetrics[w]["pattern"], f)
+        ax.plot(phi, g, color=AP_COLORS[w], lw=1.8, label=AP_LABEL[w])
+    ax.set_xlim(-180, 180)
+    ax.set_xticks(np.arange(-180, 181, 30))
+    ax.set_ylim(*PATTERN_YLIM)
+    ax.set_title(f"f = {f:g} GHz")
+    ax.grid(True, alpha=0.4)
+    ax.set_xlabel(r"$\varphi$ [deg]")
+axs.flat[0].set_ylabel("Normalized gain [dB]")
+axs.flat[2].set_ylabel("Normalized gain [dB]")
+axs.flat[0].legend(loc="lower center")
+fig.suptitle("Radiation pattern (theta = 90°) — TSA Optimetrics sweep of the aperture width")
+fig.tight_layout()
+save(fig, out / "Radiation pattern sweep.png")
+
 # ---- design comparison -------------------------------------------------------------------------
 print("comparison")
 labels = list(data)
@@ -250,25 +353,25 @@ patterns = [data[l]["pattern"] for l in labels]
 
 fig, ax = plt.subplots(figsize=(8, 5))
 for label in labels:
-    plot_s11(ax, label, *data[label]["s11"], DESIGN_COLORS[label], "S11 — design comparison")
+    plot_s11(ax, clabel(label), *data[label]["s11"], DESIGN_COLORS[label], "S11 — design comparison")
 fig.tight_layout()
 save(fig, COMPARISON / "S11 comparison.png")
 
 fig, ax = plt.subplots(figsize=(8, 5))
 for label in labels:
-    plot_gain(ax, label, *data[label]["gain"], DESIGN_COLORS[label], "Maximum gain — design comparison",
-              annotate=False)
+    plot_gain(ax, clabel(label), *data[label]["gain"], DESIGN_COLORS[label],
+              "Maximum gain — design comparison", annotate=False)
 fig.tight_layout()
 save(fig, COMPARISON / "Max gain comparison.png")
 
 fig = plt.figure(figsize=(12, 6.5))
-plot_pattern_polar(fig, list(zip(patterns, colors, labels)), FREQS)
+plot_pattern_polar(fig, list(zip(patterns, colors, map(lambda l: clabel(l, True), labels))), FREQS)
 fig.subplots_adjust(left=0.05, right=0.88, top=0.9, bottom=0.05, wspace=0.35, hspace=0.45)
 save(fig, COMPARISON / "Radiation pattern polar comparison.png")
 
 fig, axs = plt.subplots(2, 2, figsize=(12, 8), sharey=True)
 for ax, f in zip(axs.flat, FREQS):
-    for pat, c, lab in zip(patterns, colors, labels):
+    for pat, c, lab in zip(patterns, colors, map(clabel, labels)):
         phi, g = cut(pat, f)
         ax.plot(phi, g, color=c, lw=1.8, label=lab)
     ax.set_xlim(-180, 180)

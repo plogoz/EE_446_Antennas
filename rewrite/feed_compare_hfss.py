@@ -573,7 +573,7 @@ def preview(designs, path="feed_compare_preview.png"):
         d = group[0]
         sweep = len(group) > 1
         ax.add_patch(Rectangle((0, -W_BOARD / 2), d["x_end"], W_BOARD, fc="#c9a25a", ec="k",
-                               label="ground metal (top)"))
+                               label="ground copper layer"))
         slot = dict(fc="white", ec="k", lw=0.6)
         ax.add_patch(Circle((d["x_cav_c"], 0), d["d_cav"] / 2, **slot))
         x_slot_end = d["x_throat"] if d["full"] else d["x_end"]
@@ -585,7 +585,7 @@ def preview(designs, path="feed_compare_preview.png"):
             ax.plot([d["x_end"]], [0], "g<", ms=10, label=f"slot port ({d['z_slot']:.0f} ohm)")
         for i, poly in enumerate(d["metal"][:1] if sweep else d["metal"]):
             ax.add_patch(Polygon(poly, fc="#1f77b4", ec="none", alpha=0.6,
-                                 label="microstrip + stub (bottom)" if i == 0 else None))
+                                 label="microstrip + stub" if i == 0 else None))
         if sweep:
             cmap = plt.get_cmap("viridis")
             for k, g in enumerate(group):

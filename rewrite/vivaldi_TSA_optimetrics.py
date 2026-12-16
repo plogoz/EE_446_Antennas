@@ -32,7 +32,7 @@ SIZING = next(os.path.join(d, "code_python", "sizing.py") for d in (HERE, os.pat
 with contextlib.redirect_stdout(io.StringIO()):     # sizing.py prints its summary
     R = runpy.run_path(SIZING)["res"]
 
-SWEEP = None                # None, "R_taper", "W_aperture", "L_slot" or "all": Optimetrics setup(s) added to the
+SWEEP = "W_aperture"                # None, "R_taper", "W_aperture", "L_slot" or "all": Optimetrics setup(s) added to the
                             # design (solved from the HFSS GUI)
 
 # ---- design parameters (mm, GHz) ---------------------------------------------------------
@@ -42,7 +42,7 @@ EPS_R, TAN_D, T_SUB = R["eps_r"], 0.02, R["h"] * 1e3            # FR4 substrate
 L_BOARD, W_BOARD = 230.0, 150.0
 D_CAV, X_CAV = R["D_cav"] * 1e3, 10.0                         # cavity diameter, board back edge -> cavity
 CROSS_TO_THROAT = 2.0                                          # strip crossing -> flare throat
-W_SLOT, W_APERTURE, R_TAPER = R["Ws"] * 1e3, 140.0, 0.02        # 0.03 de base
+W_SLOT, W_APERTURE, R_TAPER = R["Ws"] * 1e3, 140.0, 0.015        # 0.03 de base
 W_MS, W_MS_X = R["W50"] * 1e3, R["Wm"] * 1e3                   # 50-ohm width, width where the strip crosses the slot
 W_SECT = [w * 1e3 for w in R["Wn"]]                            # Chebyshev section widths (50 ohm side first)
 L_SECT = [l * 1e3 for l in R["Ln"]]                            # Chebyshev section lengths
