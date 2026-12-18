@@ -345,6 +345,32 @@ fig.suptitle("Radiation pattern (theta = 90°) — TSA Optimetrics sweep of the 
 fig.tight_layout()
 save(fig, out / "Radiation pattern sweep.png")
 
+# ---- polarization ratio of the final design (HFSS axial ratio at theta = 90 deg, phi = 0) -----------------
+print("final design: polarization ratio")
+for path in sorted((RESULTS / "final_design").glob("*olarization*.csv")):
+    df = pd.read_csv(path).drop_duplicates().sort_values("Freq [GHz]")
+    assert set(df["Phi [deg]"]) == {0} and set(df["Theta [deg]"]) == {90}, "not the end-fire cut"
+    f, ar = df["Freq [GHz]"].to_numpy(float), df["dB(AxialRatioValue) []"].to_numpy(float)
+    ax_ylim = (0, 5 * np.ceil(ar.max() / 5))
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.plot(f, ar, "o-", color=DESIGN_COLORS["final design"], ms=5, lw=1.8, label="final design")
+    i = np.argmin(ar)
+    ax.annotate(f"min {ar[i]:.1f} dB @ {f[i]:.1f} GHz", xy=(f[i], ar[i]), xytext=(0, -24),
+                textcoords="offset points", ha="center", fontsize=9,
+                arrowprops=dict(arrowstyle="->", color="k"))
+    ax.set_xlim(1.5, 8)
+    ax.set_ylim(*ax_ylim)
+    ax.set_xticks(np.arange(1.5, 8.1, 0.5))
+    ax.set_xlabel("Frequency [GHz]")
+    ax.set_ylabel("Axial ratio [dB]")
+    ax.set_title("Polarization ratio (axial ratio, $\\theta$ = 90°, $\\varphi$ = 0°) — final design")
+    ax.grid(True, which="major", alpha=0.4)
+    ax.minorticks_on()
+    ax.grid(True, which="minor", alpha=0.15)
+    ax.legend(loc="lower right", fontsize=9)
+    fig.tight_layout()
+    save(fig, RESULTS / "final_design" / "plots" / "Polarization ratio.png")
+
 # ---- design comparison -------------------------------------------------------------------------
 print("comparison")
 labels = list(data)
